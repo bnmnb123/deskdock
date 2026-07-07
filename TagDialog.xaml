@@ -1,0 +1,74 @@
+<Window x:Class="deskdock.TagDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gắn Tag"
+        Height="210" Width="340"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        KeyDown="Window_KeyDown">
+    <Border Background="{DynamicResource GlassBackgroundBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1.5"
+            CornerRadius="12"
+            Padding="18">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.55" Color="#000000"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title -->
+            <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                <TextBlock Text="🏷️" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock x:Name="TitleText" Text="Gắn Tag" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Item name -->
+            <TextBlock x:Name="ItemNameText" Grid.Row="1"
+                       FontSize="12"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       Margin="0,0,0,10"
+                       TextTrimming="CharacterEllipsis"/>
+
+            <!-- Hint -->
+            <TextBlock Grid.Row="2"
+                       Text="Nhập các tag, cách nhau bằng dấu phẩy (,):"
+                       FontSize="11"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       Margin="0,0,0,6"/>
+
+            <!-- TextBox -->
+            <TextBox x:Name="TxtTags"
+                     Grid.Row="3"
+                     VerticalAlignment="Top"
+                     Padding="8,6"
+                     FontSize="13"
+                     Background="#18FFFFFF"
+                     BorderBrush="{DynamicResource GlassBorderBrush}"
+                     BorderThickness="1"
+                     Foreground="{StaticResource TextPrimaryBrush}"
+                     CaretBrush="White"
+                     AcceptsReturn="False"/>
+
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        Grid.Row="4" Margin="0,14,0,0">
+                <Button Content="Hủy" Style="{StaticResource GlassButton}"
+                        Click="Cancel_Click" Margin="0,0,8,0" Width="80"/>
+                <Button Content="Lưu" Style="{StaticResource GlassButton}"
+                        Click="Save_Click" Width="80" IsDefault="True"
+                        BorderBrush="{DynamicResource AccentColorBrush}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
